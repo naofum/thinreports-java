@@ -31,6 +31,12 @@ public class PageContext {
     private final PDRectangle mediaBox;
 
     public PageContext(Report report) {
+        if (isUserPaper(report)) {
+            // A user-defined paper is laid out on exactly width x height, so the
+            // orientation does not swap it.
+            this.mediaBox = new PDRectangle(report.getPaperWidth(), report.getPaperHeight());
+            return;
+        }
         PDRectangle base = paperTypeToRectangle(report.getPaperType());
         if (report.isLandscape()) {
             this.mediaBox = new PDRectangle(base.getHeight(), base.getWidth());
@@ -72,6 +78,16 @@ public class PageContext {
      */
     public float toPdfYForBox(float tlfY, float height) {
         return getPageHeight() - tlfY - height;
+    }
+
+    /**
+     * Whether the layout uses a user-defined paper: {@code "paper-type": "user"}
+     * with a positive {@code width} and {@code height} in points. Without both
+     * sizes the paper falls back to A4 like other unknown types.
+     */
+    private static boolean isUserPaper(Report report) {
+        return "user".equalsIgnoreCase(report.getPaperType())
+                && report.getPaperWidth() > 0 && report.getPaperHeight() > 0;
     }
 
     private static PDRectangle paperTypeToRectangle(String paperType) {

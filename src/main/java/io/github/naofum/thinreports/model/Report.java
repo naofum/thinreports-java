@@ -33,6 +33,8 @@ public class Report {
     private final JSONObject root;
     private final String paperType;
     private final String orientation;
+    private final float paperWidth;
+    private final float paperHeight;
     private final float marginTop;
     private final float marginRight;
     private final float marginBottom;
@@ -47,6 +49,8 @@ public class Report {
         }
         this.paperType = report.optString("paper-type", "A4");
         this.orientation = report.optString("orientation", "portrait");
+        this.paperWidth = (float) report.optDouble("width", 0);
+        this.paperHeight = (float) report.optDouble("height", 0);
 
         JSONArray margin = report.optJSONArray("margin");
         if (margin != null && margin.length() >= 4) {
@@ -84,6 +88,24 @@ public class Report {
 
     public String getOrientation() {
         return orientation;
+    }
+
+    /**
+     * Width of a user-defined paper ({@code "paper-type": "user"}) in points.
+     *
+     * @return the {@code report.width} value, or 0 when it is not set
+     */
+    public float getPaperWidth() {
+        return paperWidth;
+    }
+
+    /**
+     * Height of a user-defined paper ({@code "paper-type": "user"}) in points.
+     *
+     * @return the {@code report.height} value, or 0 when it is not set
+     */
+    public float getPaperHeight() {
+        return paperHeight;
     }
 
     public boolean isLandscape() {

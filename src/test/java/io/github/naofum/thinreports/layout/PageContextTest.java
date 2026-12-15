@@ -62,6 +62,31 @@ class PageContextTest {
     }
 
     @Test
+    void userPaperUsesWidthAndHeightAsGiven() {
+        // A 15 x 11 inch continuous form, given in points.
+        JSONObject report = new JSONObject()
+                .put("paper-type", "user")
+                .put("width", 1080)
+                .put("height", 792)
+                .put("orientation", "landscape");
+        PageContext ctx = new PageContext(new Report(new JSONObject().put("report", report)));
+        assertEquals(1080f, ctx.getPageWidth(), 0.01f);
+        assertEquals(792f, ctx.getPageHeight(), 0.01f);
+
+        report.put("orientation", "portrait").put("paper-type", "USER");
+        PageContext portrait = new PageContext(new Report(new JSONObject().put("report", report)));
+        assertEquals(1080f, portrait.getPageWidth(), 0.01f);
+        assertEquals(792f, portrait.getPageHeight(), 0.01f);
+    }
+
+    @Test
+    void userPaperWithoutSizeFallsBackToA4() {
+        PageContext ctx = context("user", "portrait");
+        assertEquals(mmToPt(210f), ctx.getPageWidth(), 0.5f);
+        assertEquals(mmToPt(297f), ctx.getPageHeight(), 0.5f);
+    }
+
+    @Test
     void toPdfYInvertsFromTop() {
         PageContext ctx = context("A4", "portrait");
         float h = ctx.getPageHeight();
