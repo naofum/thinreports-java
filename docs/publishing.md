@@ -1,49 +1,56 @@
-# Publishing to GitHub Packages
+# Publishing to Maven Central
 
 `thinreports-java` (the core module) is published to
-**GitHub Packages** as a Maven artifact:
+**Maven Central** via the [Central Portal](https://central.sonatype.com/):
 
 ```
-com.github.naofum:thinreports-java:1.0.0
+io.github.naofum:thinreports-java:2.0.0
 ```
 
 The `examples` module is not published — it only demonstrates usage.
+
+> Up to 1.0.5 the artifact was distributed via JitPack as
+> `com.github.naofum:thinreports-java` (package `com.github.naofum.thinreports`).
+> From 2.0.0 both the groupId and the Java package are `io.github.naofum`
+> (the namespace verified on Maven Central).
 
 ## Automatic publish (recommended)
 
 Publishing is wired to `.github/workflows/publish.yml`:
 
-- Push a version tag → the workflow deploys the artifact.
+- Push a version tag → the workflow runs the tests, then deploys the artifact.
 - Or trigger it manually from the Actions tab (workflow_dispatch).
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v2.0.0
+git push origin v2.0.0
 ```
 
-The workflow authenticates with the built-in `GITHUB_TOKEN` (which has
-`packages: write` permission granted in the workflow), so no extra secrets are
-required as long as the package is published under the same repository owner.
+### Required repository secrets
+
+| Secret                   | Value                                                      |
+|--------------------------|------------------------------------------------------------|
+| `CENTRAL_TOKEN_USERNAME` | Central Portal user token — username part                  |
+| `CENTRAL_TOKEN_PASSWORD` | Central Portal user token — password part                  |
+| `GPG_PRIVATE_KEY`        | ASCII-armored private key (`gpg --armor --export-secret-keys KEYID`) |
+| `GPG_PASSPHRASE`         | Passphrase of the GPG key                                  |
+
+Generate the user token at Central Portal → *View Account* → *Generate User Token*.
+The public GPG key must be published to a keyserver (e.g. `keys.openpgp.org`).
 
 ## Manual publish from a local machine
 
-### 1. Create a Personal Access Token (classic)
+### 1. Configure `~/.m2/settings.xml`
 
-Create a PAT with the `write:packages` (and `read:packages`) scopes at
-GitHub → Settings → Developer settings → Personal access tokens.
-
-### 2. Configure `~/.m2/settings.xml`
-
-The `<id>` must match the `distributionManagement` repository id in `pom.xml`
-(`github`):
+The `<id>` must match `publishingServerId` in `pom.xml` (`central`):
 
 ```xml
 <settings>
   <servers>
     <server>
-      <id>github</id>
-      <username>YOUR_GITHUB_USERNAME</username>
-      <password>YOUR_PERSONAL_ACCESS_TOKEN</password>
+      <id>central</id>
+      <username>TOKEN_USERNAME</username>
+      <password>TOKEN_PASSWORD</password>
     </server>
   </servers>
 </settings>
@@ -51,37 +58,30 @@ The `<id>` must match the `distributionManagement` repository id in `pom.xml`
 
 > Do not commit your token. Keep it only in `~/.m2/settings.xml` or a secret store.
 
-### 3. Deploy
+### 2. Deploy
 
 ```bash
-mvn -DskipTests deploy
+mvn -Prelease -DskipTests deploy
 ```
 
-This uploads the main jar plus the attached `-sources.jar` and `-javadoc.jar`
-to `https://maven.pkg.github.com/naofum/thinreports-java`.
+The `release` profile attaches `-sources.jar` and `-javadoc.jar`, signs every
+artifact with GPG and uploads the bundle to the Central Portal
+(`autoPublish=true`, so it is released once validation passes).
 
 ## Consuming the published artifact
 
-Consumers also need a `github` server entry (with a `read:packages` token) in
-their `settings.xml`, plus this repository in their `pom.xml`:
+No extra repository configuration is needed:
 
 ```xml
-<repositories>
-  <repository>
-    <id>github</id>
-    <url>https://maven.pkg.github.com/naofum/thinreports-java</url>
-  </repository>
-</repositories>
-
 <dependency>
-  <groupId>com.github.naofum</groupId>
+  <groupId>io.github.naofum</groupId>
   <artifactId>thinreports-java</artifactId>
-  <version>1.0.1</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 
 ## Notes
 
-- GitHub Packages does not allow overwriting an existing release version.
+- Maven Central does not allow overwriting or deleting a released version.
   Bump the `<version>` in `pom.xml` before re-deploying.
-- SNAPSHOT versions can be re-deployed and use the same `snapshotRepository`.
+- SNAPSHOT versions are not published by this setup.

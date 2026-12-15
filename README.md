@@ -1,6 +1,6 @@
 # thinreports-java
 
-[![Release](https://jitpack.io/v/naofum/thinreports-java.svg)](https://jitpack.io/#naofum/thinreports-java)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.naofum/thinreports-java.svg)](https://central.sonatype.com/artifact/io.github.naofum/thinreports-java)
 
 Overlay-style report (PDF) generator for Java, compatible with
 [Thinreports](https://www.thinreports.org/) `.tlf` layout templates.
@@ -9,7 +9,7 @@ Rewritten from the previous version to draw directly on the
 Apache PDFBox 3.x low-level API — no external flow-layout engine. Each tlf
 element is placed by its absolute coordinates.
 
-- groupId / artifactId / version: `com.github.naofum:thinreports-java:1.0.5`
+- groupId / artifactId / version: `io.github.naofum:thinreports-java:2.0.0`
 - Java 21
 - Apache License 2.0
 
@@ -17,28 +17,28 @@ See `docs/specification.md` for the full specification, roadmap and open issues.
 
 ## Install
 
-The library is published via [JitPack](https://jitpack.io/#naofum/thinreports-java).
-
-Add the JitPack repository to your `pom.xml`:
-
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-```
-
-Then add the dependency:
+The library is published to [Maven Central](https://central.sonatype.com/artifact/io.github.naofum/thinreports-java).
+Add the dependency to your `pom.xml`:
 
 ```xml
 <dependency>
-    <groupId>com.github.naofum</groupId>
+    <groupId>io.github.naofum</groupId>
     <artifactId>thinreports-java</artifactId>
-    <version>1.0.5</version>
+    <version>2.0.0</version>
 </dependency>
 ```
+
+Gradle:
+
+```groovy
+implementation 'io.github.naofum:thinreports-java:2.0.0'
+```
+
+> Versions up to 1.0.5 were distributed via JitPack as
+> `com.github.naofum:thinreports-java` with the Java package
+> `com.github.naofum.thinreports`. From 2.0.0 both the groupId and the package
+> are `io.github.naofum` — update your imports when upgrading
+> (`com.github.naofum.thinreports.*` → `io.github.naofum.thinreports.*`).
 
 ## Usage
 

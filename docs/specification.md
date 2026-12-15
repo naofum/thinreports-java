@@ -17,9 +17,9 @@ PDF を生成する Java ライブラリを開発する。Ruby版がサポート
 ### 1.3 成果物・座標
 | 項目 | 内容 |
 |------|------|
-| groupId | `com.github.naofum` |
+| groupId | `io.github.naofum` |
 | artifactId | `thinreports-java` |
-| version | `1.0.1` |
+| version | `2.0.0` |
 | Java | 21 |
 | ライセンス | Apache License 2.0 |
 
@@ -30,7 +30,7 @@ PDF を生成する Java ライブラリを開発する。Ruby版がサポート
 | PDF エンジン | **Apache PDFBox 3.0.x（生 API を直接利用）** | 下記 4.1 参照。外部レイアウトエンジンには依存しない |
 | JSON | org.json | `.tlf` パース用 |
 | テスト | JUnit 5 | |
-| 配布 | GitHub Packages (Maven) | |
+| 配布 | Maven Central | |
 | バーコード/QR/チャート | **本体に含めず examples に留める** | |
 
 > **レイアウト方針**: thinreports の tlf は各 item が `x/y/width/height` を持つ**絶対座標オーバーレイ**である。
@@ -113,7 +113,7 @@ Ruby版と同等を目標とする:
 
 ### 4.2 パッケージ構成
 ```
-com.github.naofum.thinreports
+io.github.naofum.thinreports
 ├── TRGenerator        … 生成オーケストレーション（公開API・プロトタイプ互換の入口）
 ├── Settings           … フォントパス・padding・比率等の設定
 ├── model/             … tlf を型付けする DTO（report, item, style, format）
@@ -149,7 +149,7 @@ com.github.naofum.thinreports
   および視覚回帰テスト（PDF→PNG ラスタライズ＋ゴールデン比較）を整備。PDF 出力は PDFTextStripper で
   内容検証、レイアウトはゴールデン画像で回帰検証する。
 - **互換性**: Ruby版の tlf をそのまま読み込めること。
-- **配布**: GitHub Packages への Maven publish（`com.github.naofum:thinreports-java:1.0.0`）。
+- **配布**: Maven Central への publish（`io.github.naofum:thinreports-java`、パッケージ `io.github.naofum.thinreports`）。1.0.5 までは JitPack（`com.github.naofum:thinreports-java`、パッケージ `com.github.naofum.thinreports`）。
   タグ push で `publish.yml` が自動デプロイ。手順は `docs/publishing.md` を参照。
 - **ライセンス**: Apache License 2.0（プロトタイプ踏襲）。
 - **文字コード**: UTF-8。
@@ -237,7 +237,7 @@ com.github.naofum.thinreports
     `-DupdateGolden=true` またはゴールデン未存在時はベースラインを生成（初回でもビルドは壊れない）。
   - 検証: 差分ロジックの単体テスト（`VisualCompareTest`）＋ text_block のゴールデン比較が green。
 - **examples モジュール分離（barcode / QR / chart）**: 本体（core）とは別の Maven モジュール
-  `examples/`（`com.github.naofum:thinreports-java-examples`）として分離。本体を通常依存で参照し、
+  `examples/`（`io.github.naofum:thinreports-java-examples`）として分離。本体を通常依存で参照し、
   画像生成ライブラリ（barcode4j / zxing / jfreechart）は examples 側のみに置く（本体は無依存）。
   - `BarcodeGenerators`（ean13/ean8/qr）・`ChartGenerators`（bar/line/pie）が `BufferedImage` を生成し、
     本体の image-block へデータマップ経由で差し込む方式。
