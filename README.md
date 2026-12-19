@@ -9,7 +9,7 @@ Rewritten from the previous version to draw directly on the
 Apache PDFBox 3.x low-level API — no external flow-layout engine. Each tlf
 element is placed by its absolute coordinates.
 
-- groupId / artifactId / version: `io.github.naofum:thinreports-java:2.1.0`
+- groupId / artifactId / version: `io.github.naofum:thinreports-java:2.1.1`
 - Java 21
 - Apache License 2.0
 
@@ -24,14 +24,14 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>io.github.naofum</groupId>
     <artifactId>thinreports-java</artifactId>
-    <version>2.1.0</version>
+    <version>2.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'io.github.naofum:thinreports-java:2.1.0'
+implementation 'io.github.naofum:thinreports-java:2.1.1'
 ```
 
 > Versions up to 1.0.5 were distributed via JitPack as

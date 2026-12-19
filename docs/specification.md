@@ -19,7 +19,7 @@ PDF を生成する Java ライブラリを開発する。Ruby版がサポート
 |------|------|
 | groupId | `io.github.naofum` |
 | artifactId | `thinreports-java` |
-| version | `2.0.0` |
+| version | `2.1.1` |
 | Java | 21 |
 | ライセンス | Apache License 2.0 |
 
