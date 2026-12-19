@@ -46,7 +46,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <pdfbox.version>3.0.8</pdfbox.version>
-    <json.version>20250517</json.version>
+    <json.version>20261213</json.version>
     <junit.version>5.11.0</junit.version>
   </properties>
 
